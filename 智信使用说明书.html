@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智信使用说明书 · v0.5.0</title>
+<style>
+  :root {
+    --accent: #15803d;
+    --accent-soft: #eaf6ef;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --warn-bg: #fffbeb;
+    --warn-line: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    color: var(--ink);
+    line-height: 1.75;
+    background: #f6f7f8;
+  }
+  .page { max-width: 960px; margin: 0 auto; padding: 32px 28px 80px; background: #fff; }
+  header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 24px; margin-bottom: 12px; }
+  header.cover .brand { display: flex; align-items: center; gap: 16px; }
+  header.cover img.logo { width: 56px; height: 56px; border-radius: 12px; }
+  header.cover h1 { margin: 0; font-size: 30px; letter-spacing: 1px; }
+  header.cover .sub { color: var(--muted); margin-top: 6px; font-size: 14px; }
+  .notice {
+    margin: 20px 0 0; padding: 12px 16px; border: 1px solid var(--warn-line);
+    background: var(--warn-bg); border-radius: 10px; font-size: 14px;
+  }
+  nav.toc { background: var(--accent-soft); border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+  nav.toc h2 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 40px; font-size: 14.5px; }
+  nav.toc li { margin: 3px 0; break-inside: avoid; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section { margin-top: 44px; }
+  h2.sec {
+    font-size: 22px; margin: 0 0 6px; padding-left: 12px;
+    border-left: 5px solid var(--accent); line-height: 1.4;
+  }
+  h3 { font-size: 17px; margin: 26px 0 8px; color: #111827; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 24px; }
+  li { margin: 4px 0; }
+  figure { margin: 18px 0 24px; }
+  figure img {
+    width: 100%; border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06); display: block;
+  }
+  figcaption { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); color: #14532d; white-space: nowrap; }
+  code, .path {
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    background: #f3f4f6; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px;
+  }
+  .tip, .warn {
+    border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px;
+  }
+  .tip { background: var(--accent-soft); border: 1px solid #bbdfd0; }
+  .tip b:first-child, .warn b:first-child { color: var(--accent); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+  .warn b:first-child { color: #b45309; }
+  .kicker { color: var(--muted); font-size: 14px; margin-top: 0; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: step; position: relative; padding-left: 40px; margin: 12px 0; }
+  .steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 2px;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-weight: 700; text-align: center; line-height: 26px; font-size: 14px;
+  }
+  dl.faq dt { font-weight: 700; margin-top: 18px; }
+  dl.faq dd { margin: 6px 0 0 0; }
+  footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 13px; }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    figure { break-inside: avoid; }
+    section { break-inside: auto; }
+    h2.sec, h3 { break-after: avoid; }
+    nav.toc ol { columns: 2; }
+    a { color: inherit; text-decoration: none; }
+  }
+  @page { size: A4; margin: 12mm 12mm 16mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <div class="brand">
+    <img class="logo" src="images/logo.png" alt="智信图标">
+    <div>
+      <h1>智信 使用说明书</h1>
+      <div class="sub">微信个人单机助手 · 本地 AI 客服与聊天管理 · 版本 v0.5.0 · 2026-11-26</div>
+    </div>
+  </div>
+  <div class="notice">
+    <b>关于本手册截图</b>：本手册全部界面截图基于<strong>内置演示数据</strong>（花店主理人「晚晴」的演示账号世界）制作，不含任何真实聊天内容；您实际使用时看到的是自己的频道与消息。个别截图左下角的当前账号、消息数量等会与您的界面不同，属正常现象。
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#intro">产品简介</a></li>
+    <li><a href="#install">安装与启动</a></li>
+    <li><a href="#license">激活与试用版</a></li>
+    <li><a href="#ui">界面总览</a></li>
+    <li><a href="#quickstart">快速上手五步</a></li>
+    <li><a href="#overview">跟进管理</a></li>
+    <li><a href="#channel">频道画像</a></li>
+    <li><a href="#support">AI 客服</a></li>
+    <li><a href="#stats">消息统计</a></li>
+    <li><a href="#search">聊天检索</a></li>
+    <li><a href="#channels">频道管理</a></li>
+    <li><a href="#ai">AI 配置</a></li>
+    <li><a href="#settings">系统管理</a></li>
+    <li><a href="#privacy">数据与隐私</a></li>
+    <li><a href="#faq">常见问题</a></li>
+    <li><a href="#appendix">附录：运行时目录</a></li>
+  </ol>
+</nav>
+
+<!-- ================= 1 产品简介 ================= -->
+<section id="intro">
+  <h2 class="sec">一、产品简介</h2>
+  <p class="kicker">智信是什么，能帮您做什么。</p>
+  <p><strong>智信（WiseChat）</strong>是一款运行在您自己电脑上的微信个人助手：它驻留在系统托盘，把您微信里的聊天消息<strong>持续采集到本机数据库</strong>，并用您自己配置的 AI 为您提供三类价值：</p>
+  <ol>
+    <li><strong>本地存档</strong>——聊天记录持续入库，随时可检索、可统计，不依赖任何服务器；</li>
+    <li><strong>本地 AI 分析</strong>——自动为每个频道（聊天会话）生成画像与话题分类，识别<strong>待跟进事项</strong>并提醒您处理；</li>
+    <li><strong>AI 客服代理</strong>——在您授权的白名单频道里，AI 按您设定的人设与节奏自动回复或跟进客户，每一句发出内容都记账可查。</li>
+  </ol>
+  <p>智信是<strong>纯客户端</strong>软件：无网关、无服务端、数据全部保存在本机。唯一的外部连接是您配置的 AI 服务商（直连或云服务），以及可选的「服务对接」节点上报（默认关闭）。</p>
+  <div class="tip"><b>名词约定</b>：本手册中「<strong>频道</strong>」指微信里的一个聊天会话（群聊或私聊）；「<strong>门禁</strong>」指频道上的人工智能开关——门禁关闭的频道不做任何 AI 分析、不发任何 AI 消息。</div>
+</section>
+
+<!-- ================= 2 安装与启动 ================= -->
+<section id="install">
+  <h2 class="sec">二、安装与启动</h2>
+  <p class="kicker">从安装包到托盘常驻。</p>
+  <h3>2.1 系统要求</h3>
+  <ul>
+    <li>Windows 10 / 11（x64）；</li>
+    <li><strong>Microsoft Edge WebView2 Runtime</strong>（界面窗口依赖，Win11 一般自带；缺失时启动会弹提示，安装后重新打开智信即可）；</li>
+    <li>微信桌面版 4.x（消息采集与自动发送依赖微信窗口）；</li>
+    <li>本机使用 <code>127.0.0.1:17420</code> 端口承载界面（仅本机可访问）。</li>
+  </ul>
+  <h3>2.2 安装</h3>
+  <p>双击安装包 <code>wisechat-setup-&lt;版本&gt;.exe</code>，按向导完成安装。程序安装到当前用户目录（<code>%LOCALAPPDATA%\Programs\wisechat</code>），并注册开始菜单与桌面快捷方式、控制面板卸载入口，不需要管理员权限。</p>
+  <h3>2.3 启动与托盘常驻</h3>
+  <ul>
+    <li>从开始菜单或桌面快捷方式启动后，智信<strong>驻留在系统托盘</strong>（屏幕右下角），主窗口按需打开。</li>
+    <li>托盘图标右键菜单有三项：<strong>打开界面</strong>、<strong>开机自启</strong>（开关）、<strong>退出</strong>。</li>
+    <li><strong>单实例</strong>：已有实例在后台时再次双击图标不会新开进程，只会把常驻实例的主窗口唤到前台。要彻底重启，请先从托盘菜单「退出」。</li>
+    <li>勾选「开机自启」后，开机时智信自动驻留托盘、窗口不弹出。</li>
+  </ul>
+  <div class="tip"><b>托盘图标找不到？</b>Win11 默认把新应用的托盘图标收进「^ 隐藏的图标」折叠区。到 设置 → 个性化 → 任务栏 → 其他系统托盘图标 打开智信，或把图标从「^」拖到任务栏。</div>
+</section>
+
+<!-- ================= 3 激活与试用版 ================= -->
+<section id="license">
+  <h2 class="sec">三、激活与试用版</h2>
+  <p class="kicker">license 云签发、机器绑定；未激活也能用（试用版）。</p>
+  <h3>3.1 激活三步</h3>
+  <ol class="steps">
+    <li><strong>上报本机指纹</strong>——在激活页点「一键上报」，把本机指纹报到激活服务（也可复制指纹发给管理员代为登记）；</li>
+    <li><strong>管理员签发</strong>——管理员在云服务后台按指纹签发 license，license 文本线下发给您；</li>
+    <li><strong>粘贴激活</strong>——把收到的 license 文本整行粘贴进激活页，点「激活」。</li>
+  </ol>
+  <ul>
+    <li>license 与<strong>机器绑定</strong>：只认签发它的那台电脑。换机或重装系统后，重新走一遍上报与签发即可。</li>
+    <li><strong>失效不删数据</strong>：license 过期或失效时，您的本地数据完好无损；重新粘贴有效 license 即恢复。</li>
+    <li>激活后，<code>license\license.dat</code> 保存在本机数据目录（见附录）；「系统管理 → License」区会显示剩余天数，临期 7 天内会醒目提醒换发。</li>
+  </ul>
+  <h3>3.2 试用版（未激活形态）</h3>
+  <p>没有有效 license 时（未激活、过期、损坏、换机），智信<strong>自动进入试用版继续运行</strong>：功能全部可用，仅附加以下限制——</p>
+  <ul>
+    <li>频道管理最多开启 <strong>3 个频道</strong>的 AI 门禁（超出的自动收敛，保留名字排前的 3 个）；</li>
+    <li>每日云服务 AI 调用最多 <strong>100 次</strong>（<strong>使用自己的服务商直连不限量</strong>）；</li>
+    <li>「系统管理 → License」区显示琥珀色「试用版未激活」提示，侧栏显示「试用版」徽标。</li>
+  </ul>
+  <p>完成激活后立即恢复完整功能，无需重启。</p>
+</section>
+
+<!-- ================= 4 界面总览 ================= -->
+<section id="ui">
+  <h2 class="sec">四、界面总览</h2>
+  <p class="kicker">主窗口布局：左侧导航 + 右侧工作区。</p>
+  <figure>
+    <img src="images/01-overview.png" alt="界面总览：跟进管理页">
+    <figcaption>主窗口全貌（跟进管理页）：左侧为导航侧栏，右侧为工作区</figcaption>
+  </figure>
+  <ul>
+    <li><strong>导航侧栏</strong>（8 页）：跟进管理、频道画像、AI 客服、消息统计、聊天检索、频道管理、AI 配置、系统管理。某页有待办时，菜单项上会出现<strong>红点</strong>提醒。</li>
+    <li><strong>品牌行</strong>：侧栏顶部显示版本号；试用版时此处会出现「试用版」徽标。</li>
+    <li><strong>禁止休眠 / 禁止熄屏</strong>（侧栏底部开关）：自动发送期间需要电脑保持唤醒，这两个开关保证「禁止」期间系统不休眠、屏幕不熄灭。</li>
+    <li><strong>当前账号</strong>：侧栏最底部显示当前采集的微信账号头像与昵称。</li>
+    <li><strong>外观</strong>：界面支持 浅色 / 深色 / 跟随系统 三档配色，在「系统管理 → 外观」切换。</li>
+  </ul>
+  <figure>
+    <img src="images/19-dark-overview.png" alt="深色模式下的跟进管理页">
+    <figcaption>深色模式效果</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 5 快速上手 ================= -->
+<section id="quickstart">
+  <h2 class="sec">五、快速上手五步</h2>
+  <ol class="steps">
+    <li><strong>安装并启动</strong>（见第二节），微信桌面版保持登录；</li>
+    <li><strong>激活 license</strong>（见第三节；未激活可先用试用版体验）；</li>
+    <li><strong>等消息入库</strong>——智信开始后台采集，稍候在「聊天检索」就能搜到已入库的消息；</li>
+    <li><strong>配置 AI</strong>——「AI 配置」里新建服务商（填 Base URL、模型、API Key）并激活；在「频道管理」为您关心的频道勾选<strong>门禁</strong>（勾了门禁的频道才会做 AI 分析）；</li>
+    <li><strong>开通 AI 客服</strong>（可选）——「AI 客服 → 客服配置」建立<strong>回复模板</strong>（判定口径 + 人设 + 知识库），再到「频道管理」的「客服」抽屉把模板绑定到具体频道，绑定即授权该频道自动回复。先用「干跑测试」预览 AI 会怎么回，确认得体后再放量。</li>
+  </ol>
+</section>
+
+<!-- ================= 6 跟进管理 ================= -->
+<section id="overview">
+  <h2 class="sec">六、跟进管理</h2>
+  <p class="kicker">首页看板：AI 判定的待办会话，可标记已跟进或已忽略。</p>
+  <ul>
+    <li><strong>AI 门禁卡</strong>：显示当前开启门禁的频道数（如「已开启 22 / 29 个频道」）。门禁关闭的频道不产生任何 AI 分析与调用；点「设置门禁」直达频道管理。</li>
+    <li><strong>概览数字</strong>：群聊数、私聊数、最近消息时间，用于确认采集在正常进行。</li>
+    <li><strong>跟进列表</strong>：AI 从聊天中识别的待办会话，分<strong>待跟进 / 已跟进 / 已忽略</strong>三栏：
+      <ul>
+        <li>每条标注类型——「<em>等回复（对方提出）</em>」= 对方在等您答复；「<em>催办（我方提出）</em>」= 您答应别人的事需要催办；</li>
+        <li>条目显示频道、提出人、原话与时间；点右侧 <strong>已跟进</strong> 或 <strong>已忽略</strong> 完成处置，处置后红点提醒消失。</li>
+      </ul>
+    </li>
+  </ul>
+  <figure>
+    <img src="images/01-overview.png" alt="跟进管理页">
+    <figcaption>跟进管理：AI 门禁状态、概览数字与待跟进列表</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 7 频道画像 ================= -->
+<section id="channel">
+  <h2 class="sec">七、频道画像</h2>
+  <p class="kicker">AI 给每个频道自动写的「档案」：画像摘要、话题分类、成员活跃度。</p>
+  <ul>
+    <li>列表按最近活跃排序，可用 <strong>全部 / 群聊 / 私聊</strong> 过滤，右上角搜索名称。</li>
+    <li>每个频道行显示：<strong>话题标签</strong>（AI 归类的聊天话题，点标签可看说明）、消息数、最近消息时间；<strong>红点</strong>=该频道有待跟进事项或新画像/新分类未读。</li>
+    <li>点 <strong>画像</strong> 打开该频道的画像抽屉；点 <strong>跟进</strong> 查看该频道的待跟进项。</li>
+  </ul>
+  <figure>
+    <img src="images/02-channel-profile.png" alt="频道画像列表">
+    <figcaption>频道画像列表：话题标签、画像/跟进入口与活跃时间</figcaption>
+  </figure>
+  <figure>
+    <img src="images/03-channel-profile-detail.png" alt="画像抽屉">
+    <figcaption>画像抽屉：画像摘要、当前话题、频道统计、消息构成与成员活跃度</figcaption>
+  </figure>
+  <p>画像抽屉内容说明：</p>
+  <ul>
+    <li><strong>画像摘要</strong>：一段话概括这个群/这个人是谁、聊什么、什么氛围；</li>
+    <li><strong>当前话题</strong>：AI 归纳的活跃话题与一句话说明；</li>
+    <li><strong>频道统计</strong>：成员数、消息数、时间跨度、消息构成（文本/图片占比）；</li>
+    <li><strong>成员活跃度</strong>：按消息数排列的成员榜。</li>
+  </ul>
+  <p>画像随消息持续更新（在「AI 配置 → 分析记录」可看到每次更新的记录）。门禁或「画像」子开关关闭的频道不生成画像。</p>
+</section>
+
+<!-- ================= 8 AI 客服 ================= -->
+<section id="support">
+  <h2 class="sec">八、AI 客服</h2>
+  <p class="kicker">页顶五个标签：客服任务 / 行动引导 / 客服台账 / 干跑测试 / 客服配置。</p>
+  <figure>
+    <img src="images/04-support-tasks.png" alt="客服任务">
+    <figcaption>客服任务：发送队列全景，按状态筛选，逐条可处置</figcaption>
+  </figure>
+
+  <h3>8.1 客服任务（发送队列）</h3>
+  <p>AI 客服发出的每一条内容都先进入队列：先记后发。每条任务显示时间、频道、类型（自动回复 / 跟进）、内容、跟进进度与状态。</p>
+  <ul>
+    <li><strong>状态</strong>：待发 → 发送中 → 已发；失败（可重发）；草稿（等待您修改后手动发送）；跳过 / 过期（未发出，可重发）。</li>
+    <li><strong>操作</strong>：待发=修改 / 保留 / 取消；草稿=修改 / 发送 / 取消；失败与跳过=重发。每次状态变化均写入台账。</li>
+    <li>把「自动回复」关掉（全局或频道级）后，AI 只生成<strong>草稿</strong>不再自动发送，由您在本页手动「发送」。</li>
+  </ul>
+
+  <h3>8.2 行动引导（主动跟进）</h3>
+  <figure>
+    <img src="images/05-support-cta.png" alt="行动引导">
+    <figcaption>行动引导：一批客户同一句跟进文案按节奏逐个推送</figcaption>
+  </figure>
+  <p>行动引导用于批量主动跟进（例如「这期体验课还有最后几个名额」）：在模板里写好文案并保存后，对绑定该模板的频道<strong>批量开轮</strong>——首推在数分钟内发出（遵守营业窗口），此后按静默窗推进；对方接受 / 拒绝即收口，推动至次数上限自动暂停。每条引导显示状态（进行中 / 未开始 / 待重启 / 未生效）与已推动次数，可随时<strong>编辑</strong>或<strong>取消跟进</strong>。</p>
+
+  <h3>8.3 客服台账（每一条都可审计）</h3>
+  <figure>
+    <img src="images/06-support-ledger.png" alt="客服台账">
+    <figcaption>发送台账：谁在哪个频道发了什么、终态如何，可导出 CSV</figcaption>
+  </figure>
+  <p>台账<strong>只增不清</strong>，完整记录 AI 客服的每次发送：时间、类型（自动回复 / 跟进 / 升级提醒）、频道、引用的问题、发出内容与结果。支持按频道、类型筛选与 <strong>导出 CSV</strong>（页面最多呈现最近 500 行，导出同源同筛选）。</p>
+
+  <h3>8.4 干跑测试（先看 AI 怎么说，再决定上线）</h3>
+  <figure>
+    <img src="images/07-support-dryrun.png" alt="干跑测试">
+    <figcaption>干跑测试：与真实发送同路径同模板转译，但不发送、不入库</figcaption>
+  </figure>
+  <p>选一个频道，点「<strong>回复测试</strong>」看 AI 对该频道最新会话会怎么回；点「<strong>跟进测试</strong>」看行动引导文案发出后是什么样。<strong>不发送、不入库</strong>，结果仅在页面上呈现，队列与台账不留任何记录。</p>
+
+  <h3>8.5 客服配置（节奏与模板）</h3>
+  <figure>
+    <img src="images/08-support-config.png" alt="客服配置">
+    <figcaption>客服配置：全局节奏默认值 + 回复模板管理</figcaption>
+  </figure>
+  <ul>
+    <li><strong>客服节奏全局默认</strong>：回复延迟下限/上限（秒）、工作窗口（如 08:00–22:00，只在该时段发送）、推动次数、跟进静默窗；「自动回复」总开关——关闭后客服回复只生成草稿。频道级设置优先于全局默认。</li>
+    <li><strong>回复模板</strong>：一套模板 = AI 客服的人设，包含四要素——
+      <ul>
+        <li><strong>判定口径</strong>（必填）：哪些话题算客服问题、AI 据此认定要不要回（支持正/负清单，如「售后退换、物流跟踪算；寒暄、表情包不算」）；</li>
+        <li><strong>人格</strong>：您是谁、什么性格、愿不愿答应什么事；</li>
+        <li><strong>口吻</strong>：说话风格与措辞习惯；</li>
+        <li><strong>知识库</strong>：价格、营业时间、政策等事实（AI 回复的事实来源）。</li>
+      </ul>
+      模板可新建、编辑、克隆；删除前需先解绑所有频道。</li>
+  </ul>
+  <div class="tip"><b>建议</b>：改完模板先到「干跑测试」验证效果，再观察「客服任务」里前几条的实际内容——一切满意后让它自动跑。</div>
+</section>
+
+<!-- ================= 9 消息统计 ================= -->
+<section id="stats">
+  <h2 class="sec">九、消息统计</h2>
+  <figure>
+    <img src="images/09-stats.png" alt="消息统计">
+    <figcaption>消息统计：总量概览、近 30 天趋势与会话排行</figcaption>
+  </figure>
+  <ul>
+    <li><strong>概览数字</strong>：总消息、会话数、活跃会话（近 7 天）、最近消息时间——用于确认采集正常。</li>
+    <li><strong>消息趋势</strong>：按 日 / 周 / 月 切换粒度，图表 / 表格两种呈现。</li>
+    <li><strong>会话排行</strong>：按消息数、字数、最近消息时间排序，可搜索定位。</li>
+  </ul>
+</section>
+
+<!-- ================= 10 聊天检索 ================= -->
+<section id="search">
+  <h2 class="sec">十、聊天检索</h2>
+  <figure>
+    <img src="images/10-search.png" alt="聊天检索">
+    <figcaption>聊天检索：多条件组合查询全部已入库消息</figcaption>
+  </figure>
+  <ul>
+    <li>筛选条件：<strong>频道、发送者、关键词、消息类型</strong>（文本/图片/语音/视频/表情/位置/名片/通话/文件/链接等）、<strong>日期范围</strong>、排序（时间正/倒序）。</li>
+    <li>结果分页浏览（每页 50 行）；被回复的消息会显示 <code>[引用 …]</code> 上下文；AI 代回的内容有 <code>[AI 代回]</code> 标注。</li>
+  </ul>
+  <figure>
+    <img src="images/11-search-query.png" alt="关键词检索示例">
+    <figcaption>示例：关键词「发票」命中 14 条结果</figcaption>
+  </figure>
+  <div class="tip"><b>提示</b>：被「禁用」的频道不再采集入库，其历史消息仍可检索，但禁用期间的新消息不会出现。</div>
+</section>
+
+<!-- ================= 11 频道管理 ================= -->
+<section id="channels">
+  <h2 class="sec">十一、频道管理</h2>
+  <p class="kicker">总开关页：哪些频道采集、哪些频道做 AI、哪些频道自动回复。</p>
+  <figure>
+    <img src="images/12-channels.png" alt="频道管理">
+    <figcaption>频道管理：门禁 / 画像 / 分类 / 客服 / 禁用 五组开关</figcaption>
+  </figure>
+  <p>每个频道一行，从左到右：</p>
+  <table>
+    <tr><th>开关</th><th>作用</th><th>关闭的后果</th></tr>
+    <tr><td><strong>门禁</strong></td><td>该频道的 AI 总闸</td><td>不勾选 = 只断 AI 分析（<em>消息仍正常入库</em>），不产生任何 AI 调用</td></tr>
+    <tr><td><strong>画像</strong></td><td>频道画像产出子开关（门禁内生效）</td><td>不生成/不更新该频道画像</td></tr>
+    <tr><td><strong>分类</strong></td><td>内容分类产出子开关（门禁内生效）</td><td>不生成该频道话题标签</td></tr>
+    <tr><td><strong>客服</strong></td><td>打开该频道的客服设置抽屉</td><td>—</td></tr>
+    <tr><td><strong>禁用</strong></td><td>整频道停用</td><td><strong>断采集、不再入库</strong>（历史数据保留）；禁用的频道收进「已禁用」标签页</td></tr>
+  </table>
+  <h3>11.1 频道客服设置抽屉</h3>
+  <figure>
+    <img src="images/13-channels-service-drawer.png" alt="频道客服设置抽屉">
+    <figcaption>客服设置抽屉：授权自动回复、绑定模板、覆盖节奏、编辑模板</figcaption>
+  </figure>
+  <ul>
+    <li><strong>自动回复</strong>三态：继承全局 / 开启 / 关闭（只生成草稿）；</li>
+    <li><strong>回复模板</strong>：选择绑定哪个模板。<strong>绑定即授权该频道自动回复</strong>（外发敏感操作）；解绑后回到纯人工；</li>
+    <li><strong>回复节奏</strong>：可逐项覆盖全局默认（延迟、工作窗、推动次数），留空=继承；</li>
+    <li>抽屉下半部可直接编辑所选模板（判定口径 / 人格 / 口吻 / 知识库）。</li>
+  </ul>
+  <div class="warn"><b>请务必理解</b>：门禁只控制「AI 分析」；「自动回复」的发送授权来自<strong>绑定模板</strong>这一个动作。不想让 AI 在某个频道说话，解绑模板即可。</div>
+</section>
+
+<!-- ================= 12 AI 配置 ================= -->
+<section id="ai">
+  <h2 class="sec">十二、AI 配置</h2>
+  <p class="kicker">页顶两个标签：服务商 / 分析记录。</p>
+  <figure>
+    <img src="images/14-ai-config.png" alt="AI 配置·服务商">
+    <figcaption>AI 配置：云服务与模型服务商</figcaption>
+  </figure>
+  <h3>12.1 两种接入方式</h3>
+  <ul>
+    <li><strong>云服务</strong>（勾选「使用云服务」）：AI 调用改走云服务，凭据与模型由云端托管，本机零配置；启用期间下方服务商不可填写（已填内容保留），关闭后恢复直连、配置不受影响。</li>
+    <li><strong>模型服务商直连</strong>：连接任意 OpenAI 兼容的模型服务。可保存多行，仅「<strong>激活中</strong>」的一行会被 AI 实际使用，切换即时生效；<strong>API Key 仅保存在本机</strong>。</li>
+  </ul>
+  <figure>
+    <img src="images/16-ai-provider-form.png" alt="新建服务商">
+    <figcaption>新建服务商：名称、Base URL、模型、视觉模型（可选）、API Key</figcaption>
+  </figure>
+  <ul>
+    <li><strong>视觉模型</strong>（可选）：用于发送后的截图核验；留空 = 无视觉能力。</li>
+    <li>只有激活中的服务商才参与调用与「测试调用」；尚未激活时测试按钮不可用。</li>
+  </ul>
+  <h3>12.2 分析记录</h3>
+  <figure>
+    <img src="images/15-ai-runs.png" alt="分析记录">
+    <figcaption>分析记录：每次画像/分类/跟进回复分析的历史与结果</figcaption>
+  </figure>
+  <p>AI 分析的<strong>只读流水</strong>（新的在前）：类型、频道、完成时间与状态（完成 / 失败）。失败的画像类分析记录可「重发」（重跑该频道一轮分析）；客服类除外。</p>
+</section>
+
+<!-- ================= 13 系统管理 ================= -->
+<section id="settings">
+  <h2 class="sec">十三、系统管理</h2>
+  <figure>
+    <img src="images/17-settings-top.png" alt="系统管理（上半）">
+    <figcaption>系统管理：License 与服务对接</figcaption>
+  </figure>
+  <ul>
+    <li><strong>License</strong>：本机激活状态与有效期；试用版时显示限制说明与激活指路（见第三节）；临期 7 天内醒目提醒换发。</li>
+    <li><strong>服务对接</strong>（可选，默认关闭）：填写服务端网址并注册被审批后，本机才会上报频道消息与附件；「连接测试」验证地址、「是否上报」控制开关。未配置/未注册时<strong>零出站</strong>。留空保存 = 清空地址、彻底断开。</li>
+    <li><strong>外观</strong>：跟随系统 / 浅色 / 深色。</li>
+    <li><strong>数据清理</strong>：「清理当前账号数据」一键清空当前账号的消息、画像、AI 产出与待发队列（发送台账与配置不受影响；点击后弹框二次确认）。画像/AI 产出可自动再生成，消息以重新采集所得为准。</li>
+  </ul>
+  <figure>
+    <img src="images/18-settings-bottom.png" alt="系统管理（下半）">
+    <figcaption>系统管理：外观与数据清理</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 14 数据与隐私 ================= -->
+<section id="privacy">
+  <h2 class="sec">十四、数据与隐私</h2>
+  <ul>
+    <li><strong>全部数据在本机</strong>：聊天消息、画像、AI 产出、台账、配置都保存在本机 SQLite 数据库（<code>%LOCALAPPDATA%\wisechat\wisechat.db</code>），卸载软件或清空该目录即彻底删除。</li>
+    <li><strong>出站连接只有两类</strong>：① 您配置的 AI 服务商直连（或云服务网关）；② 可选的「服务对接」节点上报（未配置/未注册时不存在）。除此之外无任何外联。</li>
+    <li><strong>API Key 只存本机</strong>，不上传、不进日志。</li>
+    <li><strong>自动发送的安全链</strong>：发送只在您授权了模板的频道、且遵守工作窗口与拟人延迟的前提下进行；您正在操作键鼠（占用）时不会发送；发送后自动截图核验帧留档（<code>shots\</code>），异常自动熔断；每一句发出内容都进「客服台账」可查。</li>
+    <li><strong>运行日志</strong>：<code>logs\wisechat.log</code>（10MB × 5 轮换），排障时供技术支持分析。</li>
+  </ul>
+</section>
+
+<!-- ================= 15 常见问题 ================= -->
+<section id="faq">
+  <h2 class="sec">十五、常见问题</h2>
+  <dl class="faq">
+    <dt>Q1：任务栏找不到智信图标？</dt>
+    <dd>Win11 默认把新应用收进托盘「^ 隐藏的图标」折叠区。到 设置 → 个性化 → 任务栏 → 其他系统托盘图标 打开智信，或把图标拖出到任务栏。</dd>
+
+    <dt>Q2：再点一次图标，怎么没有开新窗口？</dt>
+    <dd>智信是单实例驻留设计：已有实例时再次启动只会<strong>唤出</strong>常驻实例的主窗口，不会新开进程。要彻底重启，请先从托盘菜单「退出」。</dd>
+
+    <dt>Q3：启动时提示缺少 WebView2？</dt>
+    <dd>界面窗口依赖 Microsoft Edge WebView2 Runtime（Win11 一般自带）。按提示安装后重新打开智信即可。</dd>
+
+    <dt>Q4：AI 迟迟没有动静？</dt>
+    <dd>按链路自查：①「频道管理」里该频道是否勾了<strong>门禁</strong>（与画像/分类子开关）；②「AI 配置」里是否有<strong>激活中</strong>的服务商（或已开启云服务）；③「AI 配置 → 分析记录」里是否有该频道的分析记录及其状态。门禁关着的频道 AI 零介入是设计行为。</dd>
+
+    <dt>Q5：自动回复没有真正发出去？</dt>
+    <dd>依次检查：① 频道是否已<strong>绑定回复模板</strong>（绑定=授权发送）；② 全局/频道的<strong>自动回复</strong>是否被关成了「只生成草稿」——草稿需在「AI 客服 → 客服任务」手动点「发送」；③ 是否在工作窗口时段内（默认 08:00–22:00）；④ 任务状态是否为失败/过期——可「重发」。另外发送仅在电脑空闲时进行，您操作键鼠期间 AI 会主动避让。</dd>
+
+    <dt>Q6：想先看看 AI 会怎么回，又怕它乱说话？</dt>
+    <dd>用「AI 客服 → <strong>干跑测试</strong>」：与真实发送同路径同模板转译，但<strong>不发送、不入库</strong>。确认得体后再绑定模板放量。</dd>
+
+    <dt>Q7：换电脑 / 重装系统后 license 失效？</dt>
+    <dd>license 与机器指纹绑定，属预期行为。重新走「一键上报指纹 → 管理员签发 → 粘贴激活」即可；本地数据不会随 license 迁移，需在新机器重新采集。</dd>
+
+    <dt>Q8：license 过期了数据会没吗？</dt>
+    <dd>不会。过期/失效自动切换到<strong>试用版</strong>继续运行（限制即生效），数据完整保留；粘贴新 license 立即恢复完整功能。</dd>
+
+    <dt>Q9：如何清空某个账号的数据？</dt>
+    <dd>「系统管理 → 数据清理 → 清理当前账号数据」：清空消息、画像、AI 产出与待发队列；发送台账与配置不受影响。彻底卸载请从控制面板卸载程序后再删除 <code>%LOCALAPPDATA%\wisechat</code> 目录。</dd>
+
+    <dt>Q10：统计里的会话数和微信里对不上？</dt>
+    <dd>被「禁用」的频道不再采集入库，也不计入统计；只统计已入库频道。</dd>
+  </dl>
+</section>
+
+<!-- ================= 16 附录 ================= -->
+<section id="appendix">
+  <h2 class="sec">附录：运行时目录</h2>
+  <p>智信的全部运行时数据固定在 <code>%LOCALAPPDATA%\wisechat\</code>：</p>
+  <table>
+    <tr><th>路径</th><th>内容</th></tr>
+    <tr><td><code>wisechat.db</code></td><td>本地数据库（SQLite），聊天消息、画像、AI 产出、台账、配置</td></tr>
+    <tr><td><code>license\license.dat</code></td><td>激活凭证（激活后写入）</td></tr>
+    <tr><td><code>logs\wisechat.log</code></td><td>运行日志（10MB × 5 轮换）</td></tr>
+    <tr><td><code>shots\</code></td><td>发送核验截图帧（自动发送后的复核留档）</td></tr>
+  </table>
+  <footer>
+    智信 WiseChat · 使用说明书 · 对应版本 v0.5.0 · 2026-11-26 编印。本手册截图均为内置演示数据；功能以软件实际界面为准。
+  </footer>
+</section>
+
+</div>
+</body>
+</html>
