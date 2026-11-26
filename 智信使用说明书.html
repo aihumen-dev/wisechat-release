@@ -124,7 +124,6 @@
     <li><a href="#settings">系统管理</a></li>
     <li><a href="#privacy">数据与隐私</a></li>
     <li><a href="#faq">常见问题</a></li>
-    <li><a href="#appendix">附录：运行时目录</a></li>
   </ol>
 </nav>
 
@@ -178,7 +177,7 @@
   <ul>
     <li>license 与<strong>机器绑定</strong>：只认签发它的那台电脑。换机或重装系统后，重新走一遍上报与签发即可。</li>
     <li><strong>失效不删数据</strong>：license 过期或失效时，您的本地数据完好无损；重新粘贴有效 license 即恢复。</li>
-    <li>激活后，<code>license\license.dat</code> 保存在本机数据目录（见附录）；「系统管理 → License」区会显示剩余天数，临期 7 天内会醒目提醒换发。</li>
+    <li>激活后凭证自动保存在本机；「系统管理 → License」区会显示剩余天数，临期 7 天内会醒目提醒换发。</li>
   </ul>
   <h3>3.2 试用版（未激活形态）</h3>
   <p>没有有效 license 时（未激活、过期、损坏、换机），智信<strong>自动进入试用版继续运行</strong>：功能全部可用，仅附加以下限制——</p>
@@ -486,21 +485,10 @@
   </dl>
 </section>
 
-<!-- ================= 16 附录 ================= -->
-<section id="appendix">
-  <h2 class="sec">附录：运行时目录</h2>
-  <p>智信的全部运行时数据固定在 <code>%LOCALAPPDATA%\wisechat\</code>：</p>
-  <table>
-    <tr><th>路径</th><th>内容</th></tr>
-    <tr><td><code>wisechat.db</code></td><td>本地数据库（SQLite），聊天消息、画像、AI 产出、台账、配置</td></tr>
-    <tr><td><code>license\license.dat</code></td><td>激活凭证（激活后写入）</td></tr>
-    <tr><td><code>logs\wisechat.log</code></td><td>运行日志（10MB × 5 轮换）</td></tr>
-    <tr><td><code>shots\</code></td><td>发送核验截图帧（自动发送后的复核留档）</td></tr>
-  </table>
-  <footer>
-    智信 WiseChat · 使用说明书 · 对应版本 v0.5.0 · 2026-11-26 编印。本手册截图均为内置演示数据；功能以软件实际界面为准。
-  </footer>
-</section>
+<!-- ================= 页脚 ================= -->
+<footer>
+  智信 WiseChat · 使用说明书 · 对应版本 v0.5.0 · 2026-11-26 编印。本手册截图均为内置演示数据；功能以软件实际界面为准。
+</footer>
 
 </div>
 </body>
